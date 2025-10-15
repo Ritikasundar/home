@@ -1,0 +1,27 @@
+Exp 2: VM ping 
+
+Clone vm1 
+Right click > clone > give name and dropdown choose Generate new Mac Addresses for all network adapters > Next 
+Clone type > Full clone > Click Finish
+
+Network for both vm: Host-Only  Adapter  (Adapter 1)
+NAT (Adapter 2)
+
+Start both vm
+
+VM to VM Ping:
+
+VM1 terminal : ip a
+VM2 terminal : ip a
+Note ip for both vms
+
+VM1 terminal : ping <ip_vm2>
+VM2 terminal : ping <ip_vm1>
+
+Native Ping (VM to Windows) Ping:
+
+VM terminal : ip a
+Note ip for vm
+Windows terminal : ping <ip_vm>
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------

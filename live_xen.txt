@@ -1,0 +1,25 @@
+Experiment 4: Live Migration
+
+1.Open Xenserver
+2. Click Add New Server
+
+Server : 10.10.25.156
+Username : root
+Pasword : Tceit@1234 
+
+Click Add
+
+3.Right click on xenserver2 and select 'New VM' > Choose the VM template (Ubuntu 12.04 64 bit) > choose > Install from iso library > xs-tools.iso > Next > Give name > Next > Place the VM on this server > Chose tce > Create New > Vm will be created
+
+4.Click Add New Server
+
+server : 10.10.25.150
+username : root
+Password : Tceit@1234
+
+5. Right Click the created VM > Move VM > Choose xenserver 1 from dropdown list
+
+Vm is lively migrated from xenserver2 to xenserver1
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+

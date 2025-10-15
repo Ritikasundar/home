@@ -1,0 +1,71 @@
+Experiment 8 :  Installation of OpenStack and creation of Virtual machines 
+
+Run this exp in ubuntu 22.04 lts version
+
+ sudo apt update
+
+Install microstack
+            sudo snap install microstack --classic --edge
+            sudo microstack init --auto --control
+            microstack.openstack endpoint list
+
+Access openstack
+            ip a
+            open browser > http://<vm_ip>
+            If a security warning is displayed, click Advanced.Then click Accept the Risk and Continue. 
+
+Get openstack password
+            sudo cat /var/snap/microstack/common/etc/microstack.rc
+    Note down the value of OS_PASSWORD.
+
+Login into openstack
+
+            Username : admin
+            Password  : Value of password we previously identified
+
+ The OpenStack dashboard will now be shown.
+
+         Navigate to Project → Key Pairs → Create Key Pair.
+         Provide a key pair name and choose the key type.
+          A .pem file containing the keys will be downloaded.
+
+create images through the terminal.
+ 
+          wget https://cloud-images.ubuntu.com/jammy/current/jammy-server-cloudimg-amd64.img 
+O ubuntu-22.04.img 
+
+          sudo mv ~/ubuntu-22.04.img /var/snap/microstack/common/
+
+         sudo microstack.openstack image create --file /var/snap/microstack/common/ubuntu-22.04.img --disk-format qcow2 --container-format bare --public "Ubuntu-22.04"
+
+         microstack.openstack image list
+ 
+ Verify the created images in the OpenStack dashboard under Project → Images → Verify 
+created images.
+
+Launching instance
+
+         microstack.openstack server create --flavor m1.small --image "Ubuntu-22.04" --network 
+external --key-name tce-stack tce-stack-instance
+ 
+        microstack.openstack server list
+
+Verify instance is running
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+if dpkg error occurs run follow cmds:
+     sudo rm /var/lib/dpkg/lock-frontend 
+     sudo rm /var/lib/dpkg/lock
+
+If this error occurs:
+     E: The repository 'https://dl.google.com/linux/chrome/deb stable Release' no longer has a Release file. run following commands
+
+sudo rm /etc/apt/sources.list.d/google-chrome.list
+sudo apt update
+
+if still error ocuurs :
+wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | sudo apt-key add -
+echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" | sudo tee /etc/apt/sources.list.d/google-chrome.list
+sudo apt update
+

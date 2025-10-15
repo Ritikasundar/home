@@ -1,0 +1,42 @@
+Exp 1      Basic Linux
+ 
+ls                      # list files
+cd <dir>                # change directory
+pwd                     # show current directory
+mkdir <dir>             # create directory
+rmdir <dir>             # remove empty directory
+rm <file/dir>           # remove file or dir
+touch <file>            # create empty file
+cp <src> <dest>         # copy files/folders
+mv <src> <dest>         # move/rename files/folders
+cat <file>              # view file content
+nano <file>             # edit file in terminal
+grep <pattern> <file>   # search pattern in file
+find . -name <file>     # find file by name
+df -h                   # disk space usage
+du -sh <dir>            # directory size
+chmod 755 <file>        # change file permissions
+chown user:group <file> # change owner/group
+mount <device> <dir>    # mount filesystem
+umount <dir>            # unmount filesystem
+ping <host>             # ping test
+ifconfig                # show network interfaces
+ip a                    # modern network interface list
+netstat -tuln           # list tcp/udp sockets
+ss -tuln                # modern netstat
+wget <url>              # download file
+curl -O <url>           # download file
+ssh user@host           # remote shell login
+scp user@host:file .    # copy remote file
+rsync -avz src dest     # sync files/directories
+ps aux                  # list running processes
+top                     # monitor processes
+htop                    # interactive process monitor
+kill <pid>              # kill process by pid
+killall <procname>      # kill process by name
+uptime                  # system uptime
+free -h                 # memory info
+systemctl status <svc>  # check service status
+journalctl -xe          # view system logs
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------

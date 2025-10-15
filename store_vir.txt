@@ -1,0 +1,103 @@
+Experiment 10:  Storage Virtualization
+
+Linux:
+
+1. In VirtualBox, select your VM and click Settings
+2. Go to Storage
+3. Click on Controller: SATA
+4. Click the Add Hard Disk icon (+ symbol)
+5. Choose Create new disk > CHOOSE VDI > Dynamically allocated > 20GB> Click create
+6. Choose the created hard disk and click choose
+7. ok
+
+After adding the disk, boot your Ubuntu VM and open Terminal:
+1. Switch to root user
+cmd => sudo -s
+
+
+2. List all disks and partitions
+cmd => fdisk -l
+
+3. Display physical volumes
+cmd => pvdisplay
+	If the command not found
+		cmd => apt install lvm2
+		cmd => pvdisplay
+4. Display volume groups
+cmd => vgdisplay
+5. Display logical volumes
+cmd => lvdisplay
+
+6. Create physical volume
+cmd => pvcreate /dev/sdb
+
+7. Create LVM on the new disk
+cmd => vgcreate demo-vg /dev/sdb
+cmd => lvcreate -L 10G -n demo-lv demo-vg
+	If insufficient free space came - reduce 10GB to 5 GB
+	cmd => lvcreate -L 5G -n demo-lv demo-vg
+
+8. Create filesystem and mount
+cmd => mkfs.ext4 /dev/demo-vg/demo-lv
+cmd => mkdir /mnt/lvm-demo
+cmd => mount /dev/demo-vg/demo-lv /mnt/lvm-demo
+
+9. Resize logical volume (adjust size as needed)
+cmd => lvresize --size +12G demo-vg/demo-lv
+	If insufficient free space came -  reduce +12G to +2G
+	cmd => lvresize --size +2G demo-vg/demo-lv
+
+10. Check current disk usage
+cmd => df -h
+	(Output will be at last like this with size like 4.9G - /dev/mapper/demo--vg-demo--lv  4.9G   20M  4.6G   1% /mnt/lvm-demo)
+
+11. Resize filesystem
+cmd => resize2fs /dev/mapper/demo--vg-demo--lv
+
+12. Verify the extension
+cmd => df -h
+	(Output will be at last like this with increased size like 6.9G - /dev/mapper/demo--vg-demo--lv  6.9G   23M  6.5G   1% /mnt/lvm-demo)
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Creation of VHD on Windows and restoring on different host 
+
+Press Win + R, type diskmgmt.msc, and press Enter. 
+ 
+2. In Disk Management, go to the Action menu → Create VHD. 
+ 
+3. Location → Browse and select where to save the .vhd or .vhdx file. 
+
+4. Virtual Hard Disk Size (decide based on what you need). 
+
+5. VHD format:VHD (compatible with older systems, max 2TB). 
+
+6. Type:  Fixed size → Pre-allocates the full size. Faster runtime, but uses disk space upfront. 
+
+7. Dynamically expanding → Grows as data is added. Saves space initially. 
+
+8. Click OK → The VHD will be created and appear in Disk Management as "Not Initialized". 
+ 
+9. Right-click the new disk → Initialize Disk. 
+
+10. Create a new volume:  Right-click unallocated space → New Simple Volume → Assign a drive letter → 
+Format (NTFS recommended). 
+
+11. Now you can use it like a normal drive. 
+ 
+ Steps to Use on Another Host 
+
+1. Copy your .vhd or .vhdx file to the new machine (via external HDD, network, or cloud). 
+2. On the new host:Open Disk Management → Action → Attach VHD. 
+3. Browse to the .vhd file and click OK. 
+ 
+4. The VHD will appear as a new drive (with the same partitions/data). 
+ 
+5. If needed, assign a drive letter:Right-click the partition → Change Drive Letter and Paths → Assign a letter. 
+ 
+6. Now you can access files just like a normal disk.
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+          
+
